@@ -1,0 +1,114 @@
+{% extends "base.html" %}
+
+{% block title %}Visualizations | CardioGuard{% endblock %}
+
+{% block content %}
+<div class="container py-5 mt-5">
+    <div class="text-center mb-5">
+        <h2 class="display-5 fw-bold">Data & Model Insights</h2>
+        <p class="lead text-muted">Comprehensive analysis of the dataset and model performance metrics.</p>
+    </div>
+
+    <!-- Tabs -->
+    <ul class="nav nav-pills mb-4 justify-content-center" id="pills-tab" role="tablist">
+        <li class="nav-item" role="presentation">
+            <button class="nav-link active rounded-pill px-4" id="pills-model-tab" data-bs-toggle="pill"
+                data-bs-target="#pills-model" type="button">Model Performance</button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link rounded-pill px-4" id="pills-data-tab" data-bs-toggle="pill"
+                data-bs-target="#pills-data" type="button">Data Insights</button>
+        </li>
+    </ul>
+
+    <div class="tab-content" id="pills-tabContent">
+
+        <!-- Model Performance Tab -->
+        <div class="tab-pane fade show active" id="pills-model">
+            <div class="row g-4">
+                <!-- Confusion Matrix -->
+                <div class="col-lg-6">
+                    <div class="card h-100 border-0 shadow-sm rounded-4 hover-up">
+                        <div class="card-body text-center p-4">
+                            <h5 class="fw-bold mb-3">Confusion Matrix</h5>
+                            <img src="{{ url_for('static', filename='plots/confusion_matrix.png') }}"
+                                class="img-fluid rounded" alt="Confusion Matrix"
+                                onerror="this.src='https://via.placeholder.com/600x400?text=Run+Model+Training';">
+                            <p class="text-muted mt-3 small">Shows True Positives vs False Positives.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Feature Importance -->
+                <div class="col-lg-6">
+                    <div class="card h-100 border-0 shadow-sm rounded-4 hover-up">
+                        <div class="card-body text-center p-4">
+                            <h5 class="fw-bold mb-3">Feature Importance</h5>
+                            <img src="{{ url_for('static', filename='plots/feature_importance.png') }}"
+                                class="img-fluid rounded" alt="Feature Importance"
+                                onerror="this.src='https://via.placeholder.com/600x400?text=Run+Model+Training';">
+                            <p class="text-muted mt-3 small">Which variables most impacted the prediction?</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ROC Curve -->
+                <div class="col-lg-6">
+                    <div class="card h-100 border-0 shadow-sm rounded-4 hover-up">
+                        <div class="card-body text-center p-4">
+                            <h5 class="fw-bold mb-3">ROC Curve</h5>
+                            <img src="{{ url_for('static', filename='plots/roc_curve.png') }}" class="img-fluid rounded"
+                                alt="ROC Curve"
+                                onerror="this.src='https://via.placeholder.com/600x400?text=Run+Model+Training';">
+                            <p class="text-muted mt-3 small">Trade-off between Sensitivity and Specificity.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Learning Curve -->
+                <div class="col-lg-6">
+                    <div class="card h-100 border-0 shadow-sm rounded-4 hover-up">
+                        <div class="card-body text-center p-4">
+                            <h5 class="fw-bold mb-3">Learning Curve</h5>
+                            <img src="{{ url_for('static', filename='plots/learning_curve.png') }}"
+                                class="img-fluid rounded" alt="Learning Curve"
+                                onerror="this.src='https://via.placeholder.com/600x400?text=Run+Model+Training';">
+                            <p class="text-muted mt-3 small">Model convergence over training examples.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Data Insights Tab -->
+        <div class="tab-pane fade" id="pills-data">
+            <div class="row g-4 justify-content-center">
+                <div class="col-lg-8">
+                    <div class="card border-0 shadow-sm rounded-4 hover-up mb-4">
+                        <div class="card-body text-center p-4">
+                            <h5 class="fw-bold mb-3">Age Distribution</h5>
+                            <img src="{{ url_for('static', filename='plots/age_dist.png') }}" class="img-fluid rounded"
+                                alt="Age Distribution"
+                                onerror="this.src='https://via.placeholder.com/600x400?text=Run+Model+Training';">
+                            <p class="text-muted mt-3 small">Age spread for Healthy (0) vs Risk (1).</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-8">
+                    <div class="card border-0 shadow-sm rounded-4 hover-up">
+                        <div class="card-body text-center p-4">
+                            <h5 class="fw-bold mb-3">Prediction Probabilities</h5>
+                            <img src="{{ url_for('static', filename='plots/prob_dist.png') }}" class="img-fluid rounded"
+                                alt="Probability Dist"
+                                onerror="this.src='https://via.placeholder.com/600x400?text=Run+Model+Training';">
+                            <p class="text-muted mt-3 small">Confidence distribution of the model.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+{% endblock %}

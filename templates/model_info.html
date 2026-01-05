@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+
+{% block title %}How It Works | CardioGuard{% endblock %}
+
+{% block content %}
+<div class="container py-5 mt-5">
+    <div class="row">
+        <div class="col-lg-10 mx-auto">
+            <div class="text-center mb-5">
+                <h1 class="display-5 fw-bold">Inside the Model</h1>
+                <p class="lead text-muted">A step-by-step look at our Machine Learning pipeline.</p>
+            </div>
+
+            <!-- Timeline UI -->
+            <div class="timeline position-relative">
+
+                <!-- Step 1 -->
+                <div class="card border-0 shadow-sm rounded-4 mb-4 timeline-item">
+                    <div class="card-body p-4 d-flex align-items-start">
+                        <div class="icon-square bg-light text-primary rounded-3 me-4 p-3 fs-3">
+                            <i class="fa-solid fa-file-csv"></i>
+                        </div>
+                        <div>
+                            <h4 class="fw-bold">1. Data Ingestion</h4>
+                            <p class="text-muted">
+                                We load the <strong>Cardio Dataset</strong> containing thousands of patient records.
+                                The data is cleaned (dropping invalid entries) and prepared for processing.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="card border-0 shadow-sm rounded-4 mb-4 timeline-item">
+                    <div class="card-body p-4 d-flex align-items-start">
+                        <div class="icon-square bg-light text-success rounded-3 me-4 p-3 fs-3">
+                            <i class="fa-solid fa-sliders"></i>
+                        </div>
+                        <div>
+                            <h4 class="fw-bold">2. Preprocessing</h4>
+                            <p class="text-muted">
+                                Features are scaled and encoded.
+                            <ul>
+                                <li>Age converted from days to years.</li>
+                                <li>Categorical variables (Gender, Cholesterol) are numeric.</li>
+                                <li>Outliers in Blood Pressure are filtered.</li>
+                            </ul>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="card border-0 shadow-sm rounded-4 mb-4 timeline-item">
+                    <div class="card-body p-4 d-flex align-items-start">
+                        <div class="icon-square bg-light text-warning rounded-3 me-4 p-3 fs-3">
+                            <i class="fa-solid fa-tree"></i>
+                        </div>
+                        <div>
+                            <h4 class="fw-bold">3. Random Forest Classifier</h4>
+                            <p class="text-muted">
+                                We use the <strong>Random Forest</strong> algorithm, an ensemble method that constructs
+                                multiple decision trees.
+                                It outputs the class selected by the majority of trees, reducing overfitting and
+                                increasing accuracy.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 4 -->
+                <div class="card border-0 shadow-sm rounded-4 mb-4 timeline-item">
+                    <div class="card-body p-4 d-flex align-items-start">
+                        <div class="icon-square bg-light text-info rounded-3 me-4 p-3 fs-3">
+                            <i class="fa-solid fa-check-double"></i>
+                        </div>
+                        <div>
+                            <h4 class="fw-bold">4. Evaluation</h4>
+                            <p class="text-muted">
+                                The model is tested on a hold-out set (20% of data).
+                                We achieved an accuracy of approximately <strong>72-73%</strong>.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="text-center mt-5">
+                <a href="{{ url_for('visuals') }}" class="btn btn-outline-primary rounded-pill px-4">See Visual
+                    Proof</a>
+            </div>
+
+        </div>
+    </div>
+</div>
+{% endblock %}

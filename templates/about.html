@@ -1,0 +1,147 @@
+{% extends "base.html" %}
+
+{% block title %}About Dataset | CardioGuard{% endblock %}
+
+{% block content %}
+<div class="container py-5 mt-5">
+    <div class="row mb-5 text-center">
+        <div class="col-lg-8 mx-auto">
+            <span class="text-primary fw-bold text-uppercase ls-1">The Data</span>
+            <h1 class="display-5 fw-bold mb-3">Understanding the Variables</h1>
+            <p class="lead text-muted">
+                Our model utilizes 11 key features classified into three categories: Objective, Examination, and
+                Subjective.
+            </p>
+        </div>
+    </div>
+
+    <!-- Features Card -->
+    <div class="card border-0 shadow-lg rounded-4 overflow-hidden">
+        <div class="card-header bg-white border-0 p-4">
+            <ul class="nav nav-pills nav-fill" id="pills-tab" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active rounded-pill" id="pills-obj-tab" data-bs-toggle="pill"
+                        data-bs-target="#pills-obj" type="button">Objective</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link rounded-pill" id="pills-exam-tab" data-bs-toggle="pill"
+                        data-bs-target="#pills-exam" type="button">Examination</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link rounded-pill" id="pills-subj-tab" data-bs-toggle="pill"
+                        data-bs-target="#pills-subj" type="button">Subjective</button>
+                </li>
+            </ul>
+        </div>
+        <div class="card-body p-4 p-lg-5 bg-light">
+            <div class="tab-content" id="pills-tabContent">
+
+                <!-- Objective Tab -->
+                <div class="tab-pane fade show active" id="pills-obj">
+                    <div class="row g-4">
+                        <div class="col-md-6 col-lg-3">
+                            <div class="feature-card bg-white p-4 rounded-3 shadow-sm h-100 text-center">
+                                <i class="fa-solid fa-calendar text-primary fs-2 mb-3"></i>
+                                <h5>Age</h5>
+                                <p class="small text-muted mb-0">Age of the patient.</p>
+                                <span class="badge bg-light text-dark mt-2">Days / Years</span>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-3">
+                            <div class="feature-card bg-white p-4 rounded-3 shadow-sm h-100 text-center">
+                                <i class="fa-solid fa-ruler-vertical text-primary fs-2 mb-3"></i>
+                                <h5>Height</h5>
+                                <p class="small text-muted mb-0">Height of the patient.</p>
+                                <span class="badge bg-light text-dark mt-2">cm</span>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-3">
+                            <div class="feature-card bg-white p-4 rounded-3 shadow-sm h-100 text-center">
+                                <i class="fa-solid fa-weight-scale text-primary fs-2 mb-3"></i>
+                                <h5>Weight</h5>
+                                <p class="small text-muted mb-0">Weight of the patient.</p>
+                                <span class="badge bg-light text-dark mt-2">kg</span>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-3">
+                            <div class="feature-card bg-white p-4 rounded-3 shadow-sm h-100 text-center">
+                                <i class="fa-solid fa-venus-mars text-primary fs-2 mb-3"></i>
+                                <h5>Gender</h5>
+                                <p class="small text-muted mb-0">Biological Sex.</p>
+                                <span class="badge bg-light text-dark mt-2">Categorical</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Examination Tab -->
+                <div class="tab-pane fade" id="pills-exam">
+                    <div class="row g-4 justify-content-center">
+                        <div class="col-md-6">
+                            <div class="feature-card bg-white p-4 rounded-3 shadow-sm text-center">
+                                <i class="fa-solid fa-heart-pulse text-danger fs-2 mb-3"></i>
+                                <h5>Systolic Blood Pressure</h5>
+                                <p class="text-muted">Top number (ap_hi). Measures pressure in arteries when heart
+                                    beats.</p>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="feature-card bg-white p-4 rounded-3 shadow-sm text-center">
+                                <i class="fa-solid fa-heart-crack text-danger fs-2 mb-3"></i>
+                                <h5>Diastolic Blood Pressure</h5>
+                                <p class="text-muted">Bottom number (ap_lo). Measures pressure in arteries between
+                                    beats.</p>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="feature-card bg-white p-4 rounded-3 shadow-sm text-center">
+                                <i class="fa-solid fa-vial text-warning fs-2 mb-3"></i>
+                                <h5>Cholesterol</h5>
+                                <p class="text-muted">1: Normal, 2: Above Normal, 3: Well Above Normal</p>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="feature-card bg-white p-4 rounded-3 shadow-sm text-center">
+                                <i class="fa-solid fa-cube text-warning fs-2 mb-3"></i>
+                                <h5>Glucose</h5>
+                                <p class="text-muted">1: Normal, 2: Above Normal, 3: Well Above Normal</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Subjective Tab -->
+                <div class="tab-pane fade" id="pills-subj">
+                    <div class="row g-4">
+                        <div class="col-md-4">
+                            <div class="feature-card bg-white p-4 rounded-3 shadow-sm h-100 text-center">
+                                <i class="fa-solid fa-smoking text-dark fs-2 mb-3"></i>
+                                <h5>Smoking</h5>
+                                <p class="small text-muted">Patient smokes?</p>
+                                <span class="badge bg-secondary">Binary</span>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="feature-card bg-white p-4 rounded-3 shadow-sm h-100 text-center">
+                                <i class="fa-solid fa-wine-glass text-dark fs-2 mb-3"></i>
+                                <h5>Alcohol</h5>
+                                <p class="small text-muted">Alcohol intake?</p>
+                                <span class="badge bg-secondary">Binary</span>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="feature-card bg-white p-4 rounded-3 shadow-sm h-100 text-center">
+                                <i class="fa-solid fa-person-running text-dark fs-2 mb-3"></i>
+                                <h5>Activity</h5>
+                                <p class="small text-muted">Physical activity?</p>
+                                <span class="badge bg-secondary">Binary</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
